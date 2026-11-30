@@ -1,0 +1,23 @@
+name: dotanime
+on:
+  push:
+    paths: ["tools/dotanime/run.txt"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: timeout 110m python -u tools/dotanime/$(head -1 tools/dotanime/run.txt)
+      - if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          ls -la tools/dotanime
+          git add -f tools/dotanime
+          git commit -m "dotanime: 実行結果" || echo "変更なし"
+          for i in 1 2 3 4 5; do git pull --rebase && git push origin HEAD:main && break; sleep 7; done
