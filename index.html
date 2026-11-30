@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Febri・アキバ総研・bonet 記事アーカイブ索引</title>
+<title>Febri・アキバ総研・bonet・TORNADO BASE 記事アーカイブ索引</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
@@ -81,7 +81,7 @@
 <body>
 <div class="wrap">
   <nav class="nav"><a href="index.html" class="on">記事検索</a><a href="series.html">連載一覧</a></nav>
-  <h1>Febri・アキバ総研・bonet 記事アーカイブ索引</h1>
+  <h1>Febri・アキバ総研・bonet・TORNADO BASE 記事アーカイブ索引</h1>
 
   <div class="bar">
     <input type="search" id="q" placeholder="題名で検索" autofocus>
@@ -100,15 +100,16 @@
   <footer class="foot">掲載内容の削除のご要望などは、X（<a href="https://x.com/bg75gf" target="_blank" rel="noopener">@bg75gf</a>）までご連絡ください。</footer>
 </div>
 
-<script src="about.js?v=20261117-1" data-page="index"></script>
+<script src="about.js?v=20261130-1" data-page="index"></script>
 <script src="data.js?v=20261124-1"></script>
 <script src="akiba.js?v=20261126-1"></script>
 <script src="bonet.js?v=20261115-1"></script>
+<script src="tb.js?v=20261130-1"></script>
 <script>
 (() => {
   const PAGE = 200;
   const $ = id => document.getElementById(id);
-  const data = (window.FEBRI_DATA || []).concat(window.AKIBA_DATA || [], window.BONET_DATA || [])
+  const data = (window.FEBRI_DATA || []).concat(window.AKIBA_DATA || [], window.BONET_DATA || [], window.TB_DATA || [])
     .sort((a, b) => (b.d || '').localeCompare(a.d || ''));
   if (!Array.isArray(data)) {
     $('count').innerHTML = '<span class="err">data.js が読み込めませんでした。build_index.py を実行して、このページと同じフォルダに data.js を置いてください。</span>';
@@ -117,7 +118,7 @@
   const norm = s => s.normalize('NFKC').toLowerCase();
   data.forEach(x => { x._t = norm(x.t + ' ' + (x.w || '')); });
 
-  data.forEach(x => { x.site = x.c === 'アキバ総研' ? 'アキバ総研' : x.c === 'bonet' ? 'bonet' : 'Febri'; });
+  data.forEach(x => { x.site = x.c === 'アキバ総研' ? 'アキバ総研' : x.c === 'bonet' ? 'bonet' : x.c === 'TORNADO BASE' ? 'TORNADO BASE' : 'Febri'; });
   $('cat').add(new Option('Febri', 'site:Febri'));
   const cats = [...new Set(data.map(x => x.c))].sort();
   cats.forEach(c => $('cat').add(new Option(c, c)));
@@ -136,7 +137,7 @@
   const group = d => { const m = /^(\d{4})-(\d{2})/.exec(d || ''); return m ? m[1] + '年' + (+m[2]) + '月' : '日付なし'; };
 
   // 分類ごとの色相（約45°間隔）。未知の分類は名前から色相を決める
-  const HUES = { 'アキバ総研':70, 'bonet':190, 'TOPICS':25, 'Febri TALK':250, 'SERIES':150, 'Febri TV':300,
+  const HUES = { 'アキバ総研':70, 'bonet':190, 'TORNADO BASE':330, 'TOPICS':25, 'Febri TALK':250, 'SERIES':150, 'Febri TV':300,
                  'カタリベ':200, 'カバーアート':345 };
   const hue = c => {
     if (c in HUES) return HUES[c];

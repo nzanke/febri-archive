@@ -89,7 +89,7 @@
 <body>
 <div class="wrap">
   <nav class="nav"><a href="index.html">記事検索</a><a href="series.html" class="on">連載一覧</a></nav>
-  <h1>Febri・アキバ総研・bonet 記事アーカイブ索引</h1>
+  <h1>Febri・アキバ総研・bonet・TORNADO BASE 記事アーカイブ索引</h1>
   <div class="cbar"><p class="count" id="count"></p>
     <details class="about"><summary><span class="qi">?</span>このサイトについて</summary>
     <div class="aboutbox" id="aboutbox"></div></details></div>
@@ -100,17 +100,18 @@
   <footer class="foot">掲載内容の削除のご要望などは、X（<a href="https://x.com/bg75gf" target="_blank" rel="noopener">@bg75gf</a>）までご連絡ください。</footer>
 </div>
 
-<script src="about.js?v=20261117-1" data-page="series"></script>
+<script src="about.js?v=20261130-1" data-page="series"></script>
 <script src="series.js?v=20261110-3"></script>
 <script src="akiba.js?v=20261126-1"></script>
 <script src="bonet.js?v=20261115-1"></script>
+<script src="tb.js?v=20261130-1"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
   const akibaAll = (window.AKIBA_DATA || []).concat(window.AKIBA_EXTRA || []);
   const groups = (window.SERIES_DATA || []).map(g => ({ ...g, site: 'Febri' }))
     .concat((window.AKIBA_SERIES || []).map(g => ({ ...g, items: g.ids.map(i => akibaAll[i]) })),  // アキバ総研は記事を番号で指している
-            window.BONET_SERIES || []);
+            window.BONET_SERIES || [], window.TB_SERIES || []);
   const sites = [...new Set(groups.map(g => g.site))];
   const esc = s => s.replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
   // 日付はアニメ制作決定ニュースと同じ形：月の見出し（画面上端に留める）＋各行は日にちと曜日
